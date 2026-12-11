@@ -1,0 +1,9 @@
+streamlit
+pandas
+numpy
+altair
+mysql-connector-python
+python-dotenv
+requests
+openai
+matplotlib
