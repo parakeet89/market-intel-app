@@ -1,7 +1,7 @@
 # Contents
 
 ## Report
-- Final report: See `/docs/final_report.ipynb` or `/docs/Casey Le Final Report.ipynb` (these files are the same. I kept the latter in /docs to preserve the timestamp on this upload).
+- Final report: See `/final_report.ipynb` or `/docs/Casey Le Final Report.ipynb` (these files are the same. I kept the latter in `/docs` to preserve the timestamp on this upload).
 - The ER diagram can be found in my final report notebook as well as in `/docs/ER diagram.png`.
 
 ## Application and Database
