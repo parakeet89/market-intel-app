@@ -1,10 +1,11 @@
 # Contents
 
 ## Report
-- Final report: See `/final_report.ipynb` or `/docs/Casey Le Final Report.ipynb` (these files are the same. I kept the latter in `/docs` to preserve the timestamp on this upload).
-- The ER diagram can be found in my final report notebook as well as in `/docs/ER diagram.png`.
+- **Final report**: See `/final_report.ipynb` or `/docs/Casey Le Final Report.ipynb` (these files are the same. I kept the latter in `/docs` to preserve the timestamp on this upload).
+- **ER diagram**: The ER diagram can be found in my final report notebook as well as in `/docs/ER diagram.png`.
+If you have any issues loading the report, please check Brightspace where I submitted the report as an attachment.
 
-## Application and Database
+## Application
 - `/app/` - Code for Streamlit Application and data pipeline.
     - `app.py` - Streamlit application.
     - `pipeline.py` - Data acquisition, transformation and loading functions.
@@ -17,8 +18,7 @@
     - `amazon_intel_db.sql` - Database export.
     - `amazon_intel_db_schema.sql` - Database schema.
 
-# Instructions
-
+# Instructions for loading the application
 ### 1. Install dependencies
 
 ```bash
