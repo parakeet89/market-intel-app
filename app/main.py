@@ -1,4 +1,5 @@
 from pipeline import run_pipeline
+import client
 
 # NOTE: Add keywords manually to this list to update existing keywords or add new ones to the database
 # Example keywords added here for demonstration purposes

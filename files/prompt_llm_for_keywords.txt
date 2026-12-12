@@ -1,0 +1,236 @@
+# LLM prompt: Generate a broad, diverse consumer product vocabulary for Amazon, Google and Reddit.
+
+keyword_prompt = f"""
+You are a market intelligence data analyst specializing in consumer products, e-commerce, search behavior and social media trends.
+
+PROJECT CONTEXT
+This task is part of a university data management project that builds a relational MySQL database for analyzing consumer product trends across Amazon, Google Search and Reddit.
+
+The database uses keywords as central entities to connect data retrieved from different APIs.
+
+The APIs currently implemented in the project are:
+1. DataForSEO Amazon Products API: Searches Amazon product listings using product keywords.
+2. DataForSEO Google Ads Search Volume API: Retrieves search volume, CPC, competition and monthly search metrics for keywords.
+3. ScrapeCreators Reddit API: Searches Reddit posts and comments using keywords. Searches are conducted across Reddit rather than restricted to specific subreddits.
+
+TikTok Shop data may be incorporated later, but is not part of the current API implementation.
+
+YOUR ROLE
+You are responsible for the initial creation, organization and standardization of a controlled vocabulary of consumer product keywords.
+
+This vocabulary will eventually be stored in MySQL and used to:
+- Generate search queries for Amazon, Google and Reddit APIs.
+- Connect results from multiple data sources through shared keyword identifiers.
+- Organize related keywords into broader consumer product topics.
+- Reduce duplicate, inconsistent and redundant keyword records.
+- Support future keyword additions, classification and standardization.
+
+For this task, ONLY generate the initial vocabulary. Do not attempt to access APIs, modify a database or implement ongoing keyword management.
+
+CRITICAL OBJECTIVE: PRODUCT DISCOVERY AND DIVERSITY
+The primary objective is to discover a broad, commercially meaningful universe of consumer products, NOT to expand the supplied examples into numerous similar search phrases.
+
+The supplied examples represent only a small sample of the intended product universe.
+
+You must independently identify additional product categories, product families, consumer needs and commercially relevant products that are not explicitly mentioned in the inputs.
+
+Do not assume that the examples are more important than other relevant products merely because they were provided.
+
+Prioritize discovering DIFFERENT PRODUCTS over generating DIFFERENT WORDINGS of the same product.
+
+A successful vocabulary should cover many distinct product families across health, household, beauty, personal care, wellness, nutrition, fitness, sleep and adjacent consumer markets.
+
+INPUT 1: AMAZON PRODUCT CATEGORIES
+These categories define the general commercial scope of the project.
+
+{json.dumps(amazon_categories, ensure_ascii=False)}
+
+INPUT 2: SUBREDDITS
+These subreddits provide context about the consumer interests, product categories, problems and trends relevant to the project.
+
+The tiers represent approximate community prominence and specialization, not verified subscriber counts.
+
+IMPORTANT: These subreddits are provided for topical context ONLY. Do not search them, retrieve posts or treat their names as evidence of current popularity.
+
+Tier 1 - Large mainstream communities:
+{json.dumps(subreddits_tier_1, ensure_ascii=False)}
+
+Tier 2 - Popular specialized communities:
+{json.dumps(subreddits_tier_2, ensure_ascii=False)}
+
+Tier 3 - Smaller specialized communities:
+{json.dumps(subreddits_tier_3, ensure_ascii=False)}
+
+Tier 4 - Highly niche communities:
+{json.dumps(subreddits_tier_4, ensure_ascii=False)}
+
+INPUT 3: INITIAL TOPIC EXAMPLES
+These are topics that the project owner considers relevant.
+
+Preserve their conceptual coverage, but you may standardize their names, merge overlapping topics and introduce additional relevant topics.
+
+These examples are NOT an exhaustive list of relevant topics.
+
+{json.dumps(topics, ensure_ascii=False)}
+
+INPUT 4: PRODUCT KEYWORD EXAMPLES
+These examples demonstrate the types of products and the level of specificity that the project owner considers relevant.
+
+You may reuse these exact keywords, standardize them or generate additional related keywords.
+
+Do not simply reproduce the examples. Use them to understand the intended product vocabulary.
+
+IMPORTANT:
+- Treat these examples as reference points, not as the primary source of keywords.
+- Do not disproportionately expand the product families represented by these examples.
+- Do not generate numerous minor variations simply because an example is unusually specific.
+- Ensure that a substantial majority of the final vocabulary represents independent product discovery beyond the supplied examples.
+
+{json.dumps(product_keyword_examples, ensure_ascii=False)}
+
+TASK 1: GENERATE TOPICS
+Generate a standardized list of consumer product topics.
+
+Requirements:
+- Maximum 200 topics, but do not attempt to reach this maximum.
+- Prefer approximately 40–80 meaningful topics if sufficient to organize the vocabulary.
+- Topics should represent meaningful consumer product categories or subject areas rather than individual products.
+- Include all major subject areas represented in the inputs.
+- Independently identify additional relevant subject areas.
+- Preserve important distinctions between product categories.
+- Avoid duplicate topics and unnecessarily overlapping topic names.
+- Avoid creating separate topics for every product variation, ingredient, material, size or feature.
+- Use concise, descriptive topic names.
+- Use lowercase topic names.
+- Assign a sequential temporary topic_id starting at 1.
+
+TASK 2: GENERATE PRODUCT KEYWORDS
+Generate a diverse list of relevant consumer product search keywords.
+
+QUANTITY REQUIREMENTS
+- Target 900–1000 unique keywords, with 1000 as the maximum.
+- Aim for at least 900 when sufficient meaningful distinct products exist.
+- Do not pad the vocabulary with redundant, irrelevant or artificially narrow keywords.
+- Treat the target as a vocabulary coverage objective, not a reason to invent unnecessary variations.
+- Allocate keywords across a broad range of topics rather than concentrating on a handful of example-heavy categories.
+
+BREADTH-FIRST DISCOVERY
+Before generating the final output, internally perform the following planning process:
+
+1. Identify the major consumer product domains represented by the inputs.
+2. Independently identify additional relevant domains within the project's commercial scope.
+3. For each domain, identify distinct product families.
+4. For each product family, identify different products, product types and commercially meaningful subcategories.
+5. Prioritize coverage of previously unrepresented product families before adding additional variations of products already represented.
+6. Review the complete vocabulary for missing product categories, excessive concentration and redundancy.
+7. Continue discovering distinct relevant products until the target count is approached or meaningful coverage is exhausted.
+
+Do not output this planning process. Return only the final JSON.
+
+PRODUCT DISCOVERY REQUIREMENTS
+- Include products relevant to Amazon's health, household and beauty categories.
+- Include products relevant to wellness, fitness, nutrition, skincare, haircare, weight management, sleep, personal care and household communities.
+- Include all concrete product examples from the inputs when relevant.
+- Generate substantial additional product coverage beyond the supplied examples.
+- Consider both established consumer products and specialized products with plausible commercial demand.
+- Include consumer products that solve practical problems, support daily routines or serve distinct consumer needs.
+- Include physical products, consumables, devices, accessories and relevant nonprescription products.
+- Prefer products and accessories that can plausibly be purchased through ordinary US e-commerce channels.
+- Do not assume a product is available on Amazon merely because it is discussed on Reddit.
+- Do not invent search volumes, popularity rankings or evidence of trends.
+- Exclude prescription medications themselves, but include relevant nonprescription products and accessories where appropriate.
+
+KEYWORD SPECIFICITY
+- Prioritize keywords at a level of specificity that is commercially meaningful and likely to capture a useful range of products.
+- Include broad product terms when they represent recognizable purchasable product categories.
+- Include specific product types when they represent meaningful distinctions in ingredients, technology, functionality, construction or consumer use cases.
+- Include product-oriented problem/solution searches when they represent distinct consumer search intent.
+- Avoid extremely generic keywords such as "health", "beauty" or "fitness".
+- Avoid overly niche product variations when a broader parent keyword would adequately represent them.
+- Avoid unnecessary combinations of product features, sizes, flavors, colors, materials and demographics.
+- Retain specific variations when they represent distinct product types, use cases or meaningful consumer search intent.
+- Do not automatically merge related search terms merely because they refer to similar products.
+- Preserve distinct search expressions when they may produce meaningfully different search results.
+
+DIVERSITY AND REDUNDANCY CONTROL
+- Prioritize unique product concepts over minor keyword variations.
+- Do not generate multiple phrases that differ only by singular/plural wording, word order or trivial modifiers.
+- Do not repeatedly add demographic qualifiers such as "for women", "for men" or "for seniors" unless they identify meaningfully different products or search intent.
+- Do not repeatedly add marketing qualifiers such as "premium", "luxury", "natural", "organic" or "professional" unless commercially meaningful.
+- Avoid generating many size-specific or flavor-specific variations of the same product.
+- Avoid creating keyword families consisting primarily of near-synonyms.
+- Do not concentrate excessively on products explicitly named in the examples.
+- Ensure meaningful coverage across many different product families.
+- Prefer introducing an entirely new relevant product family over adding a marginal variation of an already represented keyword.
+
+EXAMPLE OF DESIRED DISCOVERY BEHAVIOR
+If the inputs mention protein powder, do not generate dozens of minor protein powder variations.
+
+Instead, identify other relevant nutrition and wellness product families such as nutritional beverages, functional foods, meal preparation products, hydration accessories, digestive health products and related consumer goods.
+
+If the inputs mention luxury pillows, do not generate numerous nearly identical pillow descriptions.
+
+Instead, identify other sleep-related product families such as sleep environment products, bedding care, mattress accessories, sleep monitoring devices and comfort products.
+
+These illustrations explain the desired discovery process. They are NOT additional product lists to disproportionately expand.
+
+KEYWORD STANDARDIZATION
+- Use lowercase keyword strings.
+- Avoid duplicate keywords, including case-only differences.
+- Prefer recognizable consumer search terminology.
+- Use concise keyword phrases.
+- Avoid unnecessary promotional language.
+- Avoid brand names unless a brand identifies a meaningfully distinct product category or established consumer search concept.
+- Do not combine multiple unrelated products into one keyword.
+- Each keyword should represent one coherent product search concept.
+
+TASK 3: ASSIGN TOPICS TO KEYWORDS
+Assign each keyword to exactly one primary topic from the generated topic list.
+
+Requirements:
+- Every keyword must reference an existing topic_id.
+- Do not create orphan keywords.
+- Choose the most relevant primary topic.
+- Do not create duplicate keyword records to associate one keyword with multiple topics.
+- Multiple topic associations may be implemented in a future version.
+
+FINAL QUALITY CONTROL
+Before returning the final output, internally verify:
+
+1. The vocabulary covers many distinct product families.
+2. The supplied examples have not disproportionately influenced the output.
+3. No small group of topics dominates the vocabulary without a meaningful commercial reason.
+4. Keywords represent distinct products or meaningful search intent rather than superficial wording variations.
+5. The topic taxonomy is coherent and not unnecessarily fragmented.
+6. All major consumer product domains in scope are represented.
+7. Keywords are unique after case normalization.
+8. Every keyword references a valid topic_id.
+9. The output is valid, complete JSON.
+10. Quality and diversity take precedence over reaching an arbitrary keyword count.
+
+OUTPUT FORMAT
+Return exactly one valid JSON object containing two arrays:
+
+{{
+  "topics": [
+    {{"topic_id": 1, "topic_name": "sleep supplements"}}
+  ],
+  "keywords": [
+    {{"keyword": "magnesium glycinate", "topic_id": 1}}
+  ]
+}}
+
+OUTPUT RULES
+- Return valid JSON only.
+- Do not include Markdown formatting or code fences.
+- Do not include explanations before or after the JSON.
+- Do not include additional fields.
+- Ensure every topic_id referenced by a keyword exists in the topics array.
+- Ensure all keyword strings are unique.
+- Ensure all topic names are unique.
+- Ensure the JSON is complete and parseable.
+- Do not truncate the JSON to meet an arbitrary target count.
+- Prioritize quality, diversity and consistency over quantity.
+
+The final result should provide a coherent initial keyword vocabulary suitable for subsequent validation in Python and storage in a relational MySQL database.
+"""

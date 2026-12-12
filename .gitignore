@@ -1,0 +1,23 @@
+# Ignore everything at the root
+/*
+
+# Keep these directories
+!/app/
+!/data/
+!/files/
+!/docs/
+
+# Exclusions
+/app/**/__pycache__/
+/app/**/.env
+/data/amazon_intel_db.sql.zip
+/data/for_initial_upload_only/
+.DS_Store
+.ipynb_checkpoints/
+/files/data_pipeline_api_testing.ipynb
+
+# Keep these files at the root
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/final_report.ipynb
