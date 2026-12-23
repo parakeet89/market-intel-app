@@ -31,7 +31,7 @@ pip install -r requirements.txt
 Extract the database archive in `/data/` and import the SQL dump into MySQL:
 
 ```bash
-mysql -h 127.0.0.1 -P 3306 -u root -p < data/amazon_intel.sql
+mysql -h 127.0.0.1 -P 3306 -u root -p < data/amazon_intel_db.sql
 ```
 
 Enter your MySQL connection credentials in `app/.env`. The password is **dsci551**.
