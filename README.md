@@ -50,11 +50,11 @@ streamlit run app.py
 - FastMoss (https://fastmoss.com) - requires API credits for `/product/v1/search` (Products), `/product/v1/reviewList` (Product Reviews) and `/product/v1/videoList` (Product Associated Videos)
 - OpenAI (https://platform.openai.com/api-keys)
 
-Once you get your credentials, enter them into the /app/.env.example file and remove .example from the filename. Then run `main.py` and the demo keywords will add new data to the database. 
+Once you get your credentials, enter them into the `/app/.env.example` file and remove `.example` from the filename. Then run `main.py` and the demo keywords will add new data to the database. 
 
 These keywords are: 
 ```
-silicone scalp massager, lactoferrin supplements, saffron mood gummies, tremella mushroom serum, mineral sunscreen stick, glycine sleep powder, prebiotic fiber gummies, red light therapy face mask.
+silicone scalp massager, lactoferrin supplements, saffron mood gummies, tremella mushroom serum, mineral sunscreen stick, glycine sleep powder, prebiotic fiber gummies, red light therapy face mask
 ```
 
 `main.py` runs the demo of the reproducible pipeline. The pipeline code can be found in `pipeline.py`.
